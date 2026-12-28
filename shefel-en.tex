@@ -17,6 +17,7 @@ pdfauthor={\theauthors}}
 
 \def\ge{\geqslant}
 \def\le{\leqslant}
+\def\limsup{\varlimsup}
 
 \begin{document}
 
@@ -31,39 +32,56 @@ pdfauthor={\theauthors}}
 
 \end{abstract}
 
-A topological disc $\Delta\subset\RR^n$ is called \emph{saddle} if no linear function on $\RR^n$ has a strict local maximum on $\Delta$ at an interior point of $\Delta$.
+A topological disc $\Sigma\subset\RR^n$ is called \emph{saddle} if no linear function on $\RR^n$ has a strict local maximum on $\Sigma$ at an interior point of $\Sigma$.
 
 \begin{thm}{Theorem}\label{thm:saddle}
-Let $\Delta\subset\RR^n$ be the image of the closed unit disc under a bi-Lipschitz embedding.
-If $\Delta$ is saddle, then its intrinsic metric is $\CAT(0)$.
+Let $\Sigma\subset\RR^n$ be the image of the closed unit disc under a bi-Lipschitz embedding.
+If $\Sigma$ is saddle, then its intrinsic metric is $\CAT(0)$.
 \end{thm}
 
 \parit{Proof.}
 Given a subset $S\subset\RR^n$, we denote by $|\ -\ |_S$ its intrinsic metric induced from $\RR^n$;
 by defolt every subset of $\RR^n$ is equipped with intrinsic metric.
 
-Suppose $\Delta$ is polyhedral.
+Suppose $\Sigma$ is polyhedral.
 Then the saddle condition implies that the sum of angles around each interior vertex is at least $2\cdot\pi$.
-Indeed, the spherical link at every vertex must inersect every equator in the sphere and it remains to apply Crofton's formula.
-It follow that $\Delta$ has nonpositive curvature in the sense of Alexandrov, and by Hadamard--Cartan theorem, $\Delta$ is $\CAT(0)$.
+Indeed, the spherical link of each interior vertex intersects almost every equator at least twice.
+It remains to apply Crofton's formula.
+
+It follow that $\Sigma$ has nonpositive curvature in the sense of Alexandrov.
+By Hadamard--Cartan theorem, $\Sigma$ is $\CAT(0)$.
 
 Now let us come back to the general case.
 Recall that geodeisc space is $\CAT(0)$ if any only if every its geodesic triangle is \emph{thin}.
 The latter means that distance between any two points on its sides does not exceed the distance between the corresponding points on the sides of its model triangle in the Euclidean plane.
 
-Thus it is sufficient to show that every triangle in $\Delta$ is thin.
-Fix one triangle $[xyz]$ in $\Delta$.
-Note that we can assume that sides of $[xyz]$ do not overlap and therefore the trianle bounds a disc $\Delta'$.
+Thus it is sufficient to show that every triangle in $\Sigma$ is thin.
+Moreover, it is sufficient to check only simple triangles, meaning that triangle with nonovrlapping sides.
 
-We will construct a sequence of polyhedral saddle discs $\Delta'_n$ that converges to $\Delta'$ in the sense of Haudorff.
+Indeed a simple bigon cna be considered as a simple triangle degenerate model triangle, and such triangle cannot be thin.
+Thus the sides of triangle might only have common segment ending at the common vertex.
+We can then remove the such segments of the sides, and note that the thinnes of remaining small triangle implies the thinnes of the original one.
+
+A disc in bounded by a simple geodesic triangle will be called \emph{solid triangle}.
+Let us choose one solid triangle $\Delta$ bounded by $[xyz]_{\Sigma}$ in $\Sigma$.
+
+We will construct a sequence of polyhedral solid $\Delta_n$ bounded by $[x_ny_nz_n]_{\Delta_n}$ that converges to $\Delta$ in the sense of Haudorff and
+\begin{align*}
+|x_n-y_n|_{\Delta_n}&\to |x-y|_{\Delta},
+\\
+|y_n-z_n|_{\Delta_n}&\to |y-z|_{\Delta},
+\\
+z_n-x_n|_{\Delta_n}&\to |z-x|_{\Delta}
+\end{align*}
+as $n\to\infty$.
 Once it is done, the statement will follow.
-Indeed, since $\Delta'_n$ is polyhdral, the argument above impliea that it is $\CAT(0)$.
-The same holds for the Gromov--Hausdorff limit $\Delta'_\infty$ of $\Delta'_n$.
-By semicontinuity of length we have
-\[|p-q|_{\Delta'}\le|p-q|_{\Delta'_\infty}\]
-for any two poinnts $p$ and $q$ on sides of $[xyz]$.
-Thus since $[xyz]$ is thin in $\Delta'_\infty$ it must be thin in $\Delta'$ and therefore in $\Delta$,
-and the statement follows.
+
+Indeed, since $\Delta_n$ is polyhdral, the argument above implies that $\Delta_n$ is $\CAT(0)$; in particular $[x_ny_nz_n]_{\Delta_n}$ is thin.
+Now choose two point $p$ and $q$ on sides of $[xyz]_{\Sigma}$.
+Let $p_n$ and $q_n$ be points on sides of $[x_ny_nz_n]_{\Delta_n}$ that converge to $p$ and $q$, respectively.
+By semicontinuity of length we get
+\[|p-q|_\Delta\le \limsup_{n\to\infty} |p_n-q_n|_{\Delta_n}.\]
+Since $\Delta_n$ is thin, so is $\Delta$.
 
 
 
