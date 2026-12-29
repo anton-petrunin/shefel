@@ -33,39 +33,57 @@ pdfauthor={\theauthors}}
 
 \end{abstract}
 
-A topological disc $\Sigma\subset\RR^n$ is called \emph{saddle} if no linear function on $\RR^n$ has a strict local maximum on $\Sigma$ at an interior point.
+Let $\DD$ be a topolgical disc, and let $f\colon \DD\to \RR^n$
+be a continous map.
+Given two points $x,y\in\DD$, define
+\[|x-y|_f\df \inf_\gamma \{\,\length(f\circ\gamma)\,\},\]
+where infimum is taken for all paths $\gamma$ from $x$ to $y$ in $D$.
+If there is a constant $C$ such that
+\[|x-y|_f\le C\cdot |f(x)-f(y)|,\]
+then $f$ is called \emph{quasiconvex}; in this case it is an embedding.
+
+A continous map $f\colon \DD\to \RR^n$ will be called \emph{saddle} if
+for any linear function on $\ell\colon \RR^n\to\RR$ the composition $\ell\circ f$ does not have a strict local maximum on the interior of $\DD$.
+If $f$ is an embedding, then poperty is equivalent to \emph{no hat} contition; meaning that a hyperplane cannot cut from the image $f(\DD)$ a compact set that does not meet the boundary of the disc.
 
 \begin{thm}{Theorem}\label{thm:saddle}
-Let $\Sigma\subset\RR^n$ be the image of the closed unit disc under a bi-Lipschitz embedding.
-If $\Sigma$ is saddle, then its intrinsic metric is $\CAT(0)$.
+Let $f\colon \DD\to \RR^n$ be a saddle quasiconvex embedding.
+Then $\DD$ equipped with the metric $|\ -\ |_f$ is $\CAT(0)$.
+\end{thm}
+
+
+
+\begin{thm}{Lemma}\label{lem:saddle-PL}
+Let $f\colon \DD\to \RR^n$ be a saddle piecewise linear map.
+Then $\DD$ equipped with the metric $|\ -\ |_f$ is $\CAT(0)$.
 \end{thm}
 
 \paragraph{Proof.}
-Given a subset $S\subset\RR^n$, we denote by $|\ -\ |_S$ its intrinsic metric induced from $\RR^n$;
-by default every subset of $\RR^n$ is equipped with its intrinsic metric.
-
-\parit{Polyhedral case.}
-Suppose $\Sigma$ is polyhedral.
-Then the saddle condition implies that the sum of angles around each interior vertex is at least $2\cdot\pi$.
+The saddle condition implies that the sum of angles around each interior vertex is at least $2\cdot\pi$.
 Indeed, the spherical link of each interior vertex intersects almost every equator at least twice.
 It remains to apply Crofton's formula.
 
 It follows that $\Sigma$ has nonpositive curvature in the sense of Alexandrov.
 By the Hadamard--Cartan theorem, $\Sigma$ is $\CAT(0)$.
+\qeds
 
-\parit{Reduction to simple triangles.}
-Now let us come back to the general case.
+
+\paragraph{Proof of \ref{thm:saddle}.}
+Let $\Sigma$ be ...
+
 Recall that a geodesic space is $\CAT(0)$ if and only if each of its geodesic triangles is \emph{thin}.
 The latter means that the distance between any two points on its sides does not exceed the distance between the corresponding points on the sides of its model triangle in the Euclidean plane.
 
 Thus it is sufficient to show that every triangle in $\Sigma$ is thin.
 Moreover, it is sufficient to check only \emph{simple} triangles, meaning that sides of triangle intersect only at common vertices.
 
-Indeed a simple bigon can be considered as a simple triangle degenerate model triangle, and such triangle cannot be thin.
-Thus the sides of triangle might only have common segment ending at the common vertex.
-We can then remove the such segments of the sides, and note that the thinness of remaining small triangle implies the thinness of the original one.
-A disc bounded by a simple geodesic triangle will be called \emph{solid triangle}.
+Indeed, two distinct geodesics with the same endpoints contain a simple bigon.
+The latter can be viewed as a simple triangle with a degenerate model triangle, so it cannot be thin.
+If all simple triangles are thin, then uniqueness of geodesics follows.
+After this we can remove the common initial segments of the sides of triange, and note that the thinness of remaining small triangle implies the thinness of the original one.
 
+
+A disc bounded by a simple geodesic triangle will be called \emph{solid triangle}.
 Given a solid triangle $\Delta$ bounded by $[xyz]_{\Sigma}$ in $\Sigma$,
 we will construct a sequence of polyhedral solid $\Delta_n$ bounded by $[x_ny_nz_n]_{\Delta_n}$ that converges to $\Delta$ in the sense of Hausdorff and
 \begin{align*}
@@ -87,7 +105,7 @@ Since $\Delta_n$ is thin, so is $\Delta$.
 
 \parit{Triangulations.}
 By the result of Dimitrios Ntalampekos and Matthew Romney \cite[5.1 and 5.2]{ntalampekos-romney},
-for any $\varepsilon>0$ our solid triangle $\Delta$ admit a triangulation $\tau$ such that
+for any $\varepsilon>0$ our solid triangle $\Delta$ admits a finite triangulation $\tau$ such that
 \begin{itemize}
 \item The points $x,y,z$ are vertices of $\tau$.
 \item Each triangle of $\tau$ has diameter less than $\varepsilon$.
@@ -95,6 +113,23 @@ for any $\varepsilon>0$ our solid triangle $\Delta$ admit a triangulation $\tau$
 $\gamma$ such that
 \[\length \gamma<|p-q|_\Delta+\varepsilon.\]
 \end{itemize}
+
+
+\parit{Straightening.}
+Fix small $\varepsilon>0$ and choose a triangulation $\tau$ a above;
+denote by $\Vert\tau$ its vertex set.
+Given $p\in\Vert\tau$, denote by $N_p\subset \Vert\tau$ the set of its neighbors.
+
+Consider map $s\colon \Vert\tau\to \RR^n$ defined the following way:
+$s(p)=p$ for any boundary vertex $p$; otherwise $s(p)$ is the closest point of $p$ in $\Conv s(N_p)$.
+
+
+The map $s$ exists by Brouwer's fixed-point theorem, which is applied on the product of $|\Vert\tau|$ copies of $\Conv\Delta$.
+Further, we will use shortcut notaton $p'=s(p)$.
+
+Extending the map $p\mapsto p'$ linearly to each triangle of $\tau$, we obtain a saddle piecewise liner map $\DD\to\RR^n$, and Lemma \ref{lem:saddle-PL} is aplicalbele.
+
+
 
 {\sloppy
 \def\emph{\textit}
