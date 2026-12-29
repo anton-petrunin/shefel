@@ -18,6 +18,7 @@ pdfauthor={\theauthors}}
 \def\ge{\geqslant}
 \def\le{\leqslant}
 \def\limsup{\varlimsup}
+\def\liminf{\varliminf}
 
 \begin{document}
 
@@ -32,40 +33,41 @@ pdfauthor={\theauthors}}
 
 \end{abstract}
 
-A topological disc $\Sigma\subset\RR^n$ is called \emph{saddle} if no linear function on $\RR^n$ has a strict local maximum on $\Sigma$ at an interior point of $\Sigma$.
+A topological disc $\Sigma\subset\RR^n$ is called \emph{saddle} if no linear function on $\RR^n$ has a strict local maximum on $\Sigma$ at an interior point.
 
 \begin{thm}{Theorem}\label{thm:saddle}
 Let $\Sigma\subset\RR^n$ be the image of the closed unit disc under a bi-Lipschitz embedding.
 If $\Sigma$ is saddle, then its intrinsic metric is $\CAT(0)$.
 \end{thm}
 
-\parit{Proof.}
+\paragraph{Proof.}
 Given a subset $S\subset\RR^n$, we denote by $|\ -\ |_S$ its intrinsic metric induced from $\RR^n$;
 by default every subset of $\RR^n$ is equipped with its intrinsic metric.
 
+\parit{Polyhedral case.}
 Suppose $\Sigma$ is polyhedral.
 Then the saddle condition implies that the sum of angles around each interior vertex is at least $2\cdot\pi$.
 Indeed, the spherical link of each interior vertex intersects almost every equator at least twice.
 It remains to apply Crofton's formula.
 
-It follow that $\Sigma$ has nonpositive curvature in the sense of Alexandrov.
-By Hadamard--Cartan theorem, $\Sigma$ is $\CAT(0)$.
+It follows that $\Sigma$ has nonpositive curvature in the sense of Alexandrov.
+By the Hadamard--Cartan theorem, $\Sigma$ is $\CAT(0)$.
 
+\parit{Reduction to simple triangles.}
 Now let us come back to the general case.
-Recall that geodesic space is $\CAT(0)$ if any only if every its geodesic triangle is \emph{thin}.
-The latter means that distance between any two points on its sides does not exceed the distance between the corresponding points on the sides of its model triangle in the Euclidean plane.
+Recall that a geodesic space is $\CAT(0)$ if and only if each of its geodesic triangles is \emph{thin}.
+The latter means that the distance between any two points on its sides does not exceed the distance between the corresponding points on the sides of its model triangle in the Euclidean plane.
 
 Thus it is sufficient to show that every triangle in $\Sigma$ is thin.
-Moreover, it is sufficient to check only simple triangles, meaning that triangle with nonoverlapping sides.
+Moreover, it is sufficient to check only \emph{simple} triangles, meaning that sides of triangle intersect only at common vertices.
 
 Indeed a simple bigon can be considered as a simple triangle degenerate model triangle, and such triangle cannot be thin.
 Thus the sides of triangle might only have common segment ending at the common vertex.
 We can then remove the such segments of the sides, and note that the thinness of remaining small triangle implies the thinness of the original one.
+A disc bounded by a simple geodesic triangle will be called \emph{solid triangle}.
 
-A disc in bounded by a simple geodesic triangle will be called \emph{solid triangle}.
-Let us choose one solid triangle $\Delta$ bounded by $[xyz]_{\Sigma}$ in $\Sigma$.
-
-We will construct a sequence of polyhedral solid $\Delta_n$ bounded by $[x_ny_nz_n]_{\Delta_n}$ that converges to $\Delta$ in the sense of Haudorff and
+Given a solid triangle $\Delta$ bounded by $[xyz]_{\Sigma}$ in $\Sigma$,
+we will construct a sequence of polyhedral solid $\Delta_n$ bounded by $[x_ny_nz_n]_{\Delta_n}$ that converges to $\Delta$ in the sense of Hausdorff and
 \begin{align*}
 |x_n-y_n|_{\Delta_n}&\to |x-y|_{\Delta},
 \\
@@ -80,10 +82,25 @@ Indeed, since $\Delta_n$ is polyhedral, the argument above implies that $\Delta_
 Now choose two point $p$ and $q$ on sides of $[xyz]_{\Sigma}$.
 Let $p_n$ and $q_n$ be points on sides of $[x_ny_nz_n]_{\Delta_n}$ that converge to $p$ and $q$, respectively.
 By semicontinuity of length we get
-\[|p-q|_\Delta\le \limsup_{n\to\infty} |p_n-q_n|_{\Delta_n}.\]
+\[|p-q|_\Sigma\le |p-q|_\Delta\le \liminf_{n\to\infty} |p_n-q_n|_{\Delta_n}.\]
 Since $\Delta_n$ is thin, so is $\Delta$.
 
+\parit{Triangulations.}
+By the result of Dimitrios Ntalampekos and Matthew Romney \cite[5.1 and 5.2]{ntalampekos-romney},
+for any $\varepsilon>0$ our solid triangle $\Delta$ admit a triangulation $\tau$ such that
+\begin{itemize}
+\item The points $x,y,z$ are vertices of $\tau$.
+\item Each triangle of $\tau$ has diameter less than $\varepsilon$.
+\item Any two vertices $p$ and $q$ of $\tau$ can be joined by an edge path
+$\gamma$ such that
+\[\length \gamma<|p-q|_\Delta+\varepsilon.\]
+\end{itemize}
 
+{\sloppy
+\def\emph{\textit}
+\printbibliography[heading=bibintoc]
+\fussy
+}
 
 \end{document}
 
