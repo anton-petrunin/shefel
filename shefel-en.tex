@@ -38,13 +38,12 @@ be a continous map.
 Given two points $x,y\in\DD$, define
 \[|x-y|_f\df \inf_\gamma \{\,\length(f\circ\gamma)\,\},\]
 where infimum is taken for all paths $\gamma$ from $x$ to $y$ in $D$.
-If there is a constant $C$ such that
+An embedding $f\colon \DD\to \RR^n$ is called \emph{quasiconvex} if
 \[|x-y|_f\le C\cdot |f(x)-f(y)|,\]
-then $f$ is called \emph{quasiconvex}; in this case it is an embedding.
+for some constant $C$ and every pair $x,y\in\DD$.
 
 A continous map $f\colon \DD\to \RR^n$ will be called \emph{saddle} if
-for any linear function on $\ell\colon \RR^n\to\RR$ the composition $\ell\circ f$ does not have a strict local maximum on the interior of $\DD$.
-If $f$ is an embedding, then poperty is equivalent to \emph{no hat} contition; meaning that a hyperplane cannot cut from the image $f(\DD)$ a compact set that does not meet the boundary of the disc.
+for any linear function on $\ell\colon \RR^n\to\RR$ every component of sublevel set of composition $\ell\circ f$ contains points on the boundary of $\DD$.
 
 \begin{thm}{Theorem}\label{thm:saddle}
 Let $f\colon \DD\to \RR^n$ be a saddle quasiconvex embedding.
