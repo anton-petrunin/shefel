@@ -33,6 +33,72 @@ pdfauthor={\theauthors}}
 
 \end{abstract}
 
+\section{Preliminaries}
+
+Let $x$ and $y$ be points in a subset $K\subset\RR^n$.
+We will denote by $|x-y|_K$ the infimum of lengths of paths from $x$ to $y$ in $K$.
+Recall that $K$ is called \emph{quasiconvex} if
+\[|x-y|_K\le C\cdot |x-y|\]
+for some constant $C$ and any two points $x,y\in K$.
+
+\begin{thm}{Contact lemma}\label{lem:contact}
+Let $K\subset\RR^n$ be a compact quasiconvex set.
+For almost any linear function $\ell\colon\RR^n\to\RR$, its restriction to $K$ has a unique maximum point $p$ and
+\[|p-q|_K^2-|p-q|^2=o(\ell(p)-\ell(q))\]
+as $q\to p$ in $K$.
+\end{thm}
+
+\paragraph{Proof.}
+Given $a\in\RR^n$, choose a maximum point $s(a)$ in $K$ of the function
+$x\mapsto\langle a,x\rangle$.
+Note that $s(a)$ is a subgradient of the convex function
+\[a\mapsto\max \set{\langle a,x\rangle}{x\in K}.\]
+By Alexandrov's theorem, the differential $d_as$ is defined at almost all $a$;
+moreover,
+\[|s(a+h)-s(a)|_K=|d_as(h)|+o(|h|).
+\eqlbl{eq:speed}\]
+
+Indeed, up to a set of measure zero, $\RR^n$ can be covered by countably many compact sets on each of which $s$ is Lipschitz.
+Restrict $s$ to the intersection of each of these sets with a line parallel to a unit vector $u$.
+Fill the gaps by constant-speed geodesics in $K$.
+For almost every density point $a$ of this intersection, the resulting curve has intrinsic speed $|d_as(u)|$.
+Applying Fubini's theorem for a countable dense set of directions and using quasiconvexity again,
+we get \ref{eq:speed}.
+
+
+Fix such an $a$; let $p=s(a)$.
+Choose a sequence $q_1,q_2,\ldots\in K$ such that
+$\langle a,q_n\rangle\to\langle a,p\rangle$ and $n\to\infty$.
+Set $r_n=\sqrt{\langle a,q_n\rangle\to\langle a,p\rangle}$.
+
+Observe that the sequence $\tfrac{q_n-p}{r_n}$ is bounded.
+Moreover every limit of its subsequence lies in the image of $d_as$.
+Thus, after passing to a subsequence we can assume that $\tfrac{q_n-p}{r_n}\to d_as(h)$ for some $h$.
+In particular $|q_n-d_as(h\cdot r_n)|=o(r_n)$.
+By quasiconvexity, the same holds for the intrinsic distance.
+Hence
+\[|p-q_n|_K=r_n\cdot|d_as(h)|+o(r_n)=|p-q_n|+o(r_n)\]
+and the result follows.
+\qeds
+
+{\sloppy
+\def\emph{\textit}
+\printbibliography[heading=bibintoc]
+\fussy
+}
+
+\end{document}
+
+
+
+
+
+
+
+
+
+
+
 Let $\DD$ be a topolgical disc, and let $f\colon \DD\to \RR^n$
 be a continous map.
 Given two points $x,y\in\DD$, define
@@ -68,7 +134,7 @@ By the Hadamard--Cartan theorem, $\Sigma$ is $\CAT(0)$.
 
 
 \paragraph{Proof of \ref{thm:saddle}.}
-Let $\Sigma$ be ...
+Let $\Sigma=f(\DD)$.
 
 Recall that a geodesic space is $\CAT(0)$ if and only if each of its geodesic triangles is \emph{thin}.
 The latter means that the distance between any two points on its sides does not exceed the distance between the corresponding points on the sides of its model triangle in the Euclidean plane.
@@ -128,14 +194,83 @@ Further, we will use shortcut notaton $p'=s(p)$.
 
 Extending the map $p\mapsto p'$ linearly to each triangle of $\tau$, we obtain a saddle piecewise liner map $\DD\to\RR^n$, and Lemma \ref{lem:saddle-PL} is aplicalbele.
 
+\parit{An estimate.}
+We claim that for any two vertices $p$ and $q$ of $\tau$,
+\[|q-p'|^2\le |q-q'|^2+(|p-q|_\Delta+\varepsilon)^2.
+\eqlbl{eq:estimate}\]
 
+Indeed, by the choice of $s$, for any two adjacent vertices
+$a$ and $b$, we have
+\[\langle a-a',b'-a'\rangle\le 0.\]
+Interchanging $a$ and $b$ and adding the two inequalities,
+we get
+\[|a'-b'|^2\le \langle a-b,a'-b'\rangle.\]
+In particular, $|a'-b'|\le |a-b|$.
 
-{\sloppy
-\def\emph{\textit}
-\printbibliography[heading=bibintoc]
-\fussy
-}
+Choose an edge path $\gamma$ from $p$ to $q$ as above.
+Suppose that as we traverse an edge from $a$ to $b$,
+the remaining length of $\gamma$ drops from $r$ to $t$.
+Set $u=|a'-b'|$.
+Note that $|q-a|\le r$ and $u\le r-t$.
+Therefore
+\begin{align*}
+|q-a'|^2-|q-b'|^2
+&=2\cdot\langle q-a',b'-a'\rangle-u^2
+\\
+&\le 2\cdot\langle q-a,b'-a'\rangle-u^2
+\\
+&\le 2\cdot r\cdot u-u^2
+\\
+&\le r^2-t^2.
+\end{align*}
+Summing up along $\gamma$, we get \ref{eq:estimate}.
 
-\end{document}
+\parit{Passing to the limit.}
+Since no edge gets longer, we have
+\[|p-q|_s\le |p-q|_\Delta+\varepsilon\]
+for any two vertices $p$ and $q$ of $\tau$.
+Since each triangle has diameter less than $\varepsilon$,
+we get
+\[|p-q|_s\le |p-q|_\Delta+5\cdot\varepsilon\]
+for all $p,q\in\Delta$.
 
+Let $\varepsilon\to0$.
+Passing to a subsequence, we may assume that
+$s$ converges uniformly to a short map
+$g\colon\Delta\to\RR^n$ that fixes $\partial\Delta$ pointwise.
+Passing to the limit in \ref{eq:estimate}, we get
+\[|q-g(p)|^2\le |q-g(q)|^2+|p-q|_\Delta^2
+\eqlbl{eq:limit}\]
+for all $p,q\in\Delta$.
 
+\parit{Rigidity.}
+Let us show that $g(p)=p$ for any $p\in\Delta$.
+
+Assume the contrary.
+Extend $g$ to $\Sigma$ by the identity map.
+Set
+\[F(p)=\tfrac12\cdot|p-g(p)|^2+\tfrac\delta2\cdot|p|^2,\]
+and
+\[F_a(p)=F(p)+\langle a,p\rangle.\]
+For small $\delta>0$ and small $a\in\RR^n$,
+the maximum of $F_a$ is attained in the interior of $\Delta$.
+
+Choose $a$ as in the contact lemma (\ref{lem:contact})
+and let $p$ be a maximum point of $F_a$.
+Set
+\[v=p-g(p)+\delta\cdot p+a.\]
+Since $\Sigma$ is saddle, there are points $q\ne p$
+arbitrarily close to $p$ such that
+\[\langle v,q-p\rangle\ge 0.\]
+
+Note that $|p-q|_\Delta=|p-q|_\Sigma$ for all $q$ close to $p$.
+Therefore, by \ref{eq:limit},
+\begin{align*}
+0&\le 2\cdot(F_a(p)-F_a(q))
+\\
+&\le |p-q|_\Sigma^2-(1+\delta)\cdot|p-q|^2.
+\end{align*}
+By quasiconvexity, the right-hand side is $O(|p-q|^2)$.
+Hence the contact lemma implies that
+\[|p-q|_\Sigma=(1+o(1))\cdot|p-q|,\]
+a contradiction.
