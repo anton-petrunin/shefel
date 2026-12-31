@@ -69,12 +69,19 @@ we get \ref{eq:speed}.
 Fix such an $a$; let $p=s(a)$.
 Choose a sequence $q_1,q_2,\ldots\in K$ such that
 $\langle a,q_n\rangle\to\langle a,p\rangle$ and $n\to\infty$.
-Set $r_n=\sqrt{\langle a,q_n\rangle\to\langle a,p\rangle}$.
+Set $r_n=\sqrt{\langle a,p-q_n\rangle}$.
 
-Observe that the sequence $\tfrac{q_n-p}{r_n}$ is bounded.
-Moreover every limit of its subsequence lies in the image of $d_as$.
+Note that the image of $d_as$ lies in the orthogonal complement of $a$; denote it by $V$.
+Choose a self-adjont operator $S\colon V\to V$ such that
+$\langle S(h), h\rangle >\langle d_as(h), h\rangle$ for any nonzero $h\in V$.
+Note that $K$ admits local support at $p$ by a smooth hypersurface $H_S$ with normal vecctor $a$ and shape operator $S$.
+Thus $q_n$ lies in a bounded set that $H_S$ cuts from the hyperplane
+$\set{x\in\RR^n}{\langle a,x\rangle=\langle a,p\rangle- r_n^2}$.
+It follows that the sequence $\tfrac{q_n-p}{r_n}$ is bounded,
+and every limit of its subsequence lies in the image of $d_as$.
+
 Thus, after passing to a subsequence we can assume that $\tfrac{q_n-p}{r_n}\to d_as(h)$ for some $h$.
-In particular $|q_n-d_as(h\cdot r_n)|=o(r_n)$.
+In particular $|q_n-s(a+r_n\cdot h)|=o(r_n)$.
 By quasiconvexity, the same holds for the intrinsic distance.
 Hence
 \[|p-q_n|_K=r_n\cdot|d_as(h)|+o(r_n)=|p-q_n|+o(r_n)\]
