@@ -35,12 +35,6 @@ pdfauthor={\theauthors}}
 
 \section{Preliminaries}
 
-Let $x$ and $y$ be points in a subset $K\subset\RR^n$.
-We will denote by $|x-y|_K$ the infimum of lengths of paths from $x$ to $y$ in $K$.
-Recall that $K$ is called \emph{quasiconvex} if
-\[|x-y|_K\le C\cdot |x-y|\]
-for some constant $C$ and any two points $x,y\in K$.
-
 \begin{thm}{Contact lemma}\label{lem:contact}
 Let $K\subset\RR^n$ be a compact quasiconvex set.
 For almost any linear function $\ell\colon\RR^n\to\RR$, its restriction to $K$ has a unique maximum point $p$ and
@@ -51,8 +45,9 @@ as $q\to p$ in $K$.
 \paragraph{Proof.}
 Given $a\in\RR^n$, choose a maximum point $s(a)$ in $K$ of the function
 $x\mapsto\langle a,x\rangle$.
-Note that $s(a)$ is a subgradient of the convex function
-\[a\mapsto\max \set{\langle a,x\rangle}{x\in K}.\]
+Note that $s(a)$ is a subgradient of the supporting function
+\[a\mapsto\max \set{\langle a,x\rangle}{x\in K};\]
+observe that this functon is convex.
 By Alexandrov's theorem, the differential $d_as$ is defined at almost all $a$;
 moreover,
 \[|s(a+h)-s(a)|_K=|d_as(h)|+o(|h|).
@@ -65,26 +60,26 @@ For almost every density point $a$ of this intersection, the resulting curve has
 Applying Fubini's theorem for a countable dense set of directions and using quasiconvexity again,
 we get \ref{eq:speed}.
 
+Fix such a vector $a$.
+We can assume that $p=s(a)=0$ and $|a|=1$.
+Choose a sequence $q_1,q_2,\dots\in K$ and let $x_n=-\langle a,q_n\rangle$; note that $x_n\ge0$ and if $x_n=0$ then $q_n=p=0$.
 
-Fix such an $a$; let $p=s(a)$.
-Choose a sequence $q_1,q_2,\ldots\in K$ such that
-$\langle a,q_n\rangle\to\langle a,p\rangle$ and $n\to\infty$.
-Set $r_n=\sqrt{\langle a,p-q_n\rangle}$.
+Assume $x_n\to0$ and $x_n>0$ for every $n$.
+Note that $q_n\to 0$, and the following holds.
+\begin{clm}{}\label{clm:key}
+The sequence $\tfrac{q_n}{\sqrt{x_n}}$ is bounded, and moreover every limit of its subsequence lies in the image of $d_as$.
+\end{clm}
 
-Note that the image of $d_as$ lies in the orthogonal complement of $a$; denote it by $V$.
-Choose a self-adjont operator $S\colon V\to V$ such that
-$\langle S(h), h\rangle >\langle d_as(h), h\rangle$ for any nonzero $h\in V$.
-Note that $K$ admits local support at $p$ by a smooth hypersurface $H_S$ with normal vecctor $a$ and shape operator $S$.
-Thus $q_n$ lies in a bounded set that $H_S$ cuts from the hyperplane
-$\set{x\in\RR^n}{\langle a,x\rangle=\langle a,p\rangle- r_n^2}$.
-It follows that the sequence $\tfrac{q_n-p}{r_n}$ is bounded,
-and every limit of its subsequence lies in the image of $d_as$.
+Indeed, choose another unit vector $b\perp a$ and set $y_n=\langle b,q_n\rangle$.
+Note that
+\[y_n^2\le \langle d_as(b),b\rangle\cdot x_n +o(x_n).\]
+Since $b\perp a$ is arbitrary unit vector, the claim \ref{clm:key} follows.
 
-Thus, after passing to a subsequence we can assume that $\tfrac{q_n-p}{r_n}\to d_as(h)$ for some $h$.
-In particular $|q_n-s(a+r_n\cdot h)|=o(r_n)$.
+Thus, after passing to a subsequence we can assume that $\tfrac{q_n}{\sqrt{x_n}}\to d_as(h)$ for some $h$.
+In particular $|q_n-s(a+\sqrt{x_n}\cdot h)|=o(\sqrt{x_n})$.
 By quasiconvexity, the same holds for the intrinsic distance.
-Hence
-\[|p-q_n|_K=r_n\cdot|d_as(h)|+o(r_n)=|p-q_n|+o(r_n)\]
+Since $p=0$, we have
+\[|p-q_n|_K=\sqrt{x_n}\cdot|d_as(h)|+o(\sqrt{x_n})=|p-q_n|+o(\sqrt{x_n})\]
 and the result follows.
 \qeds
 
@@ -281,3 +276,10 @@ By quasiconvexity, the right-hand side is $O(|p-q|^2)$.
 Hence the contact lemma implies that
 \[|p-q|_\Sigma=(1+o(1))\cdot|p-q|,\]
 a contradiction.
+
+
+Let $x$ and $y$ be points in a subset $K\subset\RR^n$.
+We will denote by $|x-y|_K$ the infimum of lengths of paths from $x$ to $y$ in $K$.
+Recall that $K$ is called \emph{quasiconvex} if
+\[|x-y|_K\le C\cdot |x-y|\]
+for some constant $C$ and any two points $x,y\in K$.
